@@ -1,31 +1,37 @@
-# Adventure — initial build
+# Adventure — January 2027
 
-## Open and host
+Live app: https://markhallman1-sudo.github.io/Competency-App/
 
-Upload `index.html` to the root of a GitHub repository. Enable GitHub Pages in Settings → Pages using the branch and root folder containing the file. Open the resulting Pages address. Use the same address each time so browser storage stays associated with the app.
+January is a working-month focus, not a deadline. Physical capability comes first: four lifting days, weekday dog walks, brief movement practice and beginning/end-of-month observations. The actual lifting program still needs evaluation.
 
-The app has no external dependencies, analytics, API keys, or server requirements. It can also be served by any local static server. Open on a modern browser; HTTPS or localhost is recommended.
+## January skills
 
-## Saving
+1. Bowline
+2. Trucker’s hitch
+3. Taut-line hitch
+4. Sheet bend
+5. Understand the RV’s 12-volt system
 
-Notes save automatically in IndexedDB in the current browser and origin. The save indicator reports success or failure. Data does not sync across devices. Export a backup from Notes & backup regularly, especially before moving the app, clearing browser storage or importing. Backups include attached PDFs. Import requires confirmation and replaces existing data. Browser storage is not guaranteed permanent.
+The four supplied YouTube videos are linked to their respective lessons. Links are user-selected; their full demonstrations were not inspected. Each lesson has practice, a practical test, notes, resource attachments, Basic/Proficient/Advanced levels and dated history. The active skill stays until completed or deliberately switched. Completing one suggests the next without automatically activating it. Unfinished lessons remain available after January.
 
-## Included
+The RV lesson covers component identification, manuals, actual charging equipment, 12 V versus 120 V loads and a simple owner-created diagram. It does not assume unknown wiring or prescribe live electrical work.
 
-Today dashboard; editable date-specific weekly plans; four lifting days and weekday walks; physical notes and program placeholder; three starter skills; custom skills; persistent active skill; editable lesson, practice and practical test; Basic/Proficient/Advanced levels; completion and practice history; optional review dates; completed library; resource links and local PDF attachments; printable skill sheets; editable kit, systems and adventure records; project notebook; full JSON backup and restore.
+## Navigation
 
-Daily suggestions are simple rules based on the active skill and review dates. They are not AI-generated or adapted to weather. Unstarted categories are an outline. Only three starter lessons contain initial instruction. The strength program has not been evaluated: actual exercises, sets and reps are still needed.
+January, This week, Physical, January skills, Completed, Notes & backup. Library keeps older/custom skills, kit, systems and adventure records available without making them January obligations. The app shows the real current date while retaining the January plan.
 
-## PDFs and video
+## Data and upgrades
 
-Attach a PDF up to 10 MB to a skill, or paste a private Google Drive link. Uploaded PDFs are local browser data, not uploaded to GitHub. Links open in a separate tab; Drive sharing controls still apply. The print button opens the browser print dialog for a learning sheet; choose Save as PDF. Share transcripts and permitted images in ChatGPT to create richer handouts, then attach them. This app does not extract videos, generate handouts automatically, or run quizzes yet. Practical tests and practice history work now.
+IndexedDB saves automatically in the current browser. The database and schema remain compatible with the initial build. The January update adds stable lesson records and monthly fields without replacing older notes, attachments, active skills, plans or test history. Old backups are migrated on import. The browser must remain on the same site origin; data does not sync between devices.
 
-## Future Google integration
+Export a full JSON backup regularly from Notes & backup. Backups include PDF attachments. Import replaces current data after confirmation. Attached PDFs are stored locally, not committed to GitHub. A private Drive link can be used instead. Browser storage is not guaranteed permanent.
 
-GitHub Pages hosts static files; it cannot store private notes itself. Google Sheets plus Apps Script and Drive can provide cross-device persistence, but are not connected in this initial build. A GitHub-hosted client needs an explicitly designed authentication and communication flow; `google.script.run` only exists in Apps Script HTML-service pages, so pasting a script URL into this app is not enough. Do not deploy a publicly writable sheet endpoint or put credentials in this public HTML.
+## PDFs
 
-A future version can either use an authenticated backend from GitHub Pages or embed a private Apps Script app. Keep single-device use plus backups for the first review. No cloud deployment or Google resource changes have been performed.
+Attach a PDF up to 10 MB or add a resource link. Print a skill sheet and choose Save as PDF for a simple handout. Rich transcript/image-based learning handouts can be created in ChatGPT and attached. The app does not extract videos or generate PDFs automatically.
 
-## Limits
+## Hosting and checks
 
-No multi-device sync, automatic scheduling, automated knowledge tests, image uploads or live workout integration. Practical completion is self-recorded and does not confer a qualification. Edit record notes freely; title/type editing and deleting records are deferred. Browser print layouts vary.
+Static HTML with no external runtime dependencies, API keys or analytics. GitHub Pages deploys from main at the repository root. Run `node check.cjs` for logic checks, including old-data migration, exact video links, active-skill carryover, practical completion and queued saves. These checks use a small DOM/storage test double; visual and real-browser persistence checks are separate.
+
+Cross-device syncing, automated quizzes, adaptive review scheduling, image attachments and evaluated workout integration remain future work. Google Sheets/Apps Script are not connected. Publicly writable endpoints or embedded secrets should not be used for private notes.
